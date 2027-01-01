@@ -26,7 +26,7 @@ NOVA TECH static corporate site and Netlify full-stack application.
 - Passwords are hashed with Node.js scrypt; raw passwords are never stored.
 - Sessions use random opaque tokens stored as SHA-256 hashes in the database and are delivered in HttpOnly, SameSite=Lax cookies.
 - Email verification is required before sign-in.
-- Project records are designed to be owner-scoped; project CRUD and code publishing endpoints are the next implementation milestone.
+- Project records and file APIs are owner-scoped. Live preview, automated testing and controlled publishing are still under development.
 - Never place provider keys in browser JavaScript.
 - Do not point the production branch at development until the preview is tested and approved.
 

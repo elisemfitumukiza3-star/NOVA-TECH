@@ -18,7 +18,7 @@ NOVA TECH static corporate site and Netlify full-stack application.
    - `NOVA_FROM_EMAIL`: a sender address verified in Resend, e.g. `NOVA TECH <accounts@your-verified-domain>`.
    - `OPENAI_API_KEY`: provided automatically by Netlify AI Gateway when enabled, or set your own provider key.
    - `OPENAI_BASE_URL`: set only if your AI provider/gateway requires a custom OpenAI-compatible base URL.
-   - `NOVA_AI_MODEL`: optional model override; default is `gpt-6.3-astra`.
+   - `NOVA_AI_MODEL`: optional model override; default is `gpt-6.1-sol`.
 5. Deploy the development branch and inspect the deploy log for dependency installation, database provisioning and migration success.
 6. Test registration, verification email, sign-in, workspace access, NOVA AI request, and sign-out on the preview URL.
 
@@ -31,4 +31,4 @@ NOVA TECH static corporate site and Netlify full-stack application.
 - Do not point the production branch at development until the preview is tested and approved.
 
 ## Important
-The current NOVA AI endpoint uses the OpenAI Responses API with a configurable website-engineering system instruction. It currently returns implementation guidance and code in chat; It is not yet the complete autonomous code editor, file writer, preview runner or one-click publisher. Those capabilities are the next build milestone.
+The current NOVA AI endpoint uses the OpenAI-compatible Chat Completions API through Netlify AI Gateway (or a configured provider), with a website-engineering system instruction. It currently returns implementation guidance and code in chat; it is not yet the complete autonomous code editor, file writer, preview runner or one-click publisher. Those capabilities are the next build milestone.

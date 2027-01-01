@@ -41,6 +41,6 @@ export async function onRequestPost({request,env}) {
   } catch (e) {
     const detail = String(e?.message||e||"Unknown error").slice(0,240);
     console.error("NOVA Build registration failure",JSON.stringify({stage,detail}));
-    return json({error:"Account creation failed unexpectedly. Please retry.",code:"REGISTRATION_"+stage.toUpperCase()},500);
+    return json({error:"Account creation failed at stage: "+stage+". Please contact support with code REGISTRATION_"+stage.toUpperCase()+".",code:"REGISTRATION_"+stage.toUpperCase()},500);
   }
 }

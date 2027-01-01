@@ -1,7 +1,7 @@
 // The NOVA TECH badge. Pure functions, no dependencies, no DOM access except in toDom().
 // Used by the badge page in the browser and by scripts/generate.mjs in Node.
 
-export const ORIGIN = 'https://nova-tech-footer-badges.netlify.app';
+export const ORIGIN = 'https://novatechrwanda.netlify.app';
 
 // textWidth pins the label's rendered width, so the badge keeps its shape
 // whichever system font the visitor has.

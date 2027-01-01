@@ -39,6 +39,24 @@
 @media(max-width:900px){.footer-top{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.contact-actions{margin-top:28px}.footer-top{grid-template-columns:1fr 1fr}}
 
+
+/* Compact, logo-led product directory */
+.product-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.product-link{min-width:0;display:flex;align-items:center;gap:15px;padding:18px;background:#20201c;border:1px solid rgba(255,255,255,.13);transition:border-color .2s,transform .2s}
+.product-link:hover{border-color:rgba(240,204,123,.65);transform:translateY(-3px)}
+.product-logo{width:58px;height:58px;flex:0 0 58px;border-radius:13px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.product-logo img{width:100%;height:100%;object-fit:contain;padding:4px}
+.edu-logo{background:#d7ad55;color:#17140d;font:800 25px/1 var(--display);letter-spacing:-.08em}
+.edu-logo span{font-size:9px;letter-spacing:.08em;margin-left:2px}
+.product-info{display:flex;flex-direction:column;min-width:0;gap:4px}
+.product-info strong{font:700 16px/1.2 var(--display);letter-spacing:-.025em}
+.product-info small{font-size:11px;line-height:1.4;color:var(--muted)}
+.product-status{font-size:8px;font-weight:800;letter-spacing:.12em}
+.product-status.live{color:#bce3bd}.product-status.build{color:var(--gold-bright)}
+.product-arrow{margin-left:auto;color:var(--gold-bright);font-size:18px;flex:0 0 auto}
+@media(max-width:900px){.product-links{grid-template-columns:1fr}}
+@media(max-width:650px){.product-link{padding:14px}.product-logo{width:50px;height:50px;flex-basis:50px}}
+
 </style>
 </head>
 <body>
@@ -72,20 +90,19 @@
 </div></section>
 <section class="section about" id="about"><div><div class="eyebrow">Who we are</div><h2>Our ambition is global. Our foundation is built in Rwanda.</h2></div><div class="about-copy"><p>NOVA TECH is a product-led technology company: our primary work is creating and operating our own digital products, rather than presenting ourselves as a client-services agency.</p><p>We are building from Rwanda with an international outlook. We publish product information transparently, distinguish live services from work in development, and avoid claiming customer numbers or results that we have not independently verified.</p><div class="about-points"><div class="point"><span>Our foundation</span><b>Rwanda</b></div><div class="point"><span>Our outlook</span><b>Global</b></div><div class="point"><span>Our focus</span><b>Useful technology</b></div></div></div></section>
 <section class="section ecosystem" id="ecosystem"><div class="section-heading"><div><div class="eyebrow">The NOVA ecosystem</div><h2>Different missions.<br>One connected vision.</h2></div><p>Each initiative has its own purpose, united by a commitment to useful technology, learning and progress.</p></div>
-<div class="ecosystem-grid">
-<article class="eco-card"><div class="eco-top"><span>EDUCATION &amp; COMMUNITY</span><span class="status live">LIVE PRODUCT</span></div><h3>LearnLoop Rwanda</h3><p>A learning and education community where students, teachers and schools can connect, share learning resources and support education beyond the classroom.</p><a href="https://learnloop.rw" target="_blank" rel="noopener">Visit LearnLoop Rwanda ↗</a></article>
-<article class="eco-card"><div class="eco-top"><span>DEVELOPER TECHNOLOGY</span><span class="status build">IN DEVELOPMENT</span></div><h3>LearnLoop Tech</h3><p>A planned developer platform for building and deploying web applications, managing domains and working with hosting, databases, APIs and project environments. Public launch is still in development.</p><a href="#contact">Ask about LearnLoop Tech ↗</a></article>
-<article class="eco-card"><div class="eco-top"><span>EDUCATION &amp; CREATION</span><span class="status build">IN DEVELOPMENT</span></div><h3>NOVA Edu Editor</h3><p>An educational content editor being developed to help educators and learners create, format and organise lesson materials and other learning content.</p><a href="#contact">Ask about NOVA Edu Editor ↗</a></article>
-<article class="eco-card"><div class="eco-top"><span>PRODUCT PIPELINE</span><span class="status explore">ONGOING</span></div><h3>Future products</h3><p>New concepts are evaluated and developed as part of the NOVA TECH product portfolio. We will publish details when a product has a clear purpose and release status.</p><a href="#innovation">Our approach ↗</a></article>
-</div></section>
+<div class="product-links">
+<a class="product-link" href="https://elise-neon.vercel.app/" target="_blank" rel="noopener"><span class="product-logo"><img src="https://elise-neon.vercel.app/learnloop-icon.png.png" alt="LearnLoop Rwanda logo"></span><span class="product-info"><span class="product-status live">LIVE PRODUCT</span><strong>LearnLoop Rwanda</strong><small>Education and learning community</small></span><span class="product-arrow">↗</span></a>
+<a class="product-link" href="https://elise-neon.vercel.app/tech/" target="_blank" rel="noopener"><span class="product-logo"><img src="https://elise-neon.vercel.app/learnloop-icon.png.png" alt="LearnLoop Tech logo"></span><span class="product-info"><span class="product-status build">IN DEVELOPMENT</span><strong>LearnLoop Tech</strong><small>Developer platform and infrastructure</small></span><span class="product-arrow">↗</span></a>
+<a class="product-link" href="https://elise-neon.vercel.app/nova-edu-draft.html" target="_blank" rel="noopener"><span class="product-logo edu-logo">N<span>EDU</span></span><span class="product-info"><span class="product-status build">IN DEVELOPMENT</span><strong>NOVA Edu Editor</strong><small>Educational content creation tool</small></span><span class="product-arrow">↗</span></a>
+</div>
 <section class="section" id="innovation"><div class="statement"><div class="statement-visual"><small>THE NOVA TECH POINT OF VIEW</small><strong>Build with purpose.<br>Think beyond borders.</strong><span class="eyebrow">GLOBAL TECHNOLOGY COMPANY</span></div><div class="statement-copy"><div class="eyebrow">A long-term vision</div><h2>We are building for what comes next.</h2><p>Our work is guided by curiosity, thoughtful engineering and the belief that more people should be able to participate in the digital future. We are growing an ecosystem where products, platforms and ideas can work together.</p><a class="button outline" href="#contact">Be part of the conversation ↗</a></div></div></section>
-<section class="cta" id="contact"><div><div class="eyebrow">Contact &amp; company information</div><h2>Talk to the team behind NOVA TECH.</h2><p>For product questions, partnership proposals and company enquiries, contact us through our public project repository. For product-specific information, visit LearnLoop Rwanda or follow the development of our upcoming platforms.</p></div><div class="contact-actions"><a class="button" href="https://github.com/elisemfitumukiza3-star/NOVA-TECH" target="_blank" rel="noopener">Contact via GitHub <span>↗</span></a><a class="button outline" href="https://learnloop.rw" target="_blank" rel="noopener">Visit LearnLoop Rwanda</a></div></section>
+<section class="cta" id="contact"><div><div class="eyebrow">Contact &amp; company information</div><h2>Talk to the team behind NOVA TECH.</h2><p>For product questions, partnership proposals and company enquiries, contact us through our public project repository. For product-specific information, visit LearnLoop Rwanda or follow the development of our upcoming platforms.</p></div><div class="contact-actions"><a class="button" href="https://github.com/elisemfitumukiza3-star/NOVA-TECH" target="_blank" rel="noopener">Contact via GitHub <span>↗</span></a><a class="button outline" href="https://elise-neon.vercel.app/" target="_blank" rel="noopener">Visit LearnLoop Rwanda</a></div></section>
 </main>
 <footer class="footer"><div class="footer-top">
 <div class="footer-about"><a class="brand" href="#home"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 3.5 42 13.8v20.4L24 44.5 6 34.2V13.8L24 3.5Z" stroke="#d7ad55" stroke-width="2"/><path d="M15 32V16l18 16V16" stroke="#f0cc7b" stroke-width="3"/></svg><span><span class="brand-name">NOVA TECH</span><span class="brand-tag">GLOBAL TECHNOLOGY COMPANY</span></span></a><p>A Rwanda-rooted technology company building and operating digital products in education and developer technology.</p><p class="footer-location">Rwanda · Serving a global audience</p></div>
 <div class="footer-col"><h4>Company</h4><a href="#about">About NOVA TECH</a><a href="#capabilities">What we build</a><a href="#innovation">Our approach</a><a href="https://github.com/elisemfitumukiza3-star/NOVA-TECH" target="_blank" rel="noopener">Open-source repository ↗</a></div>
-<div class="footer-col"><h4>Products</h4><a href="https://learnloop.rw" target="_blank" rel="noopener">LearnLoop Rwanda <small>· Live</small></a><a href="#ecosystem">LearnLoop Tech <small>· In development</small></a><a href="#ecosystem">NOVA Edu Editor <small>· In development</small></a></div>
-<div class="footer-col"><h4>Contact &amp; information</h4><a href="#contact">Company enquiries</a><a href="https://github.com/elisemfitumukiza3-star/NOVA-TECH" target="_blank" rel="noopener">GitHub · NOVA TECH ↗</a><a href="https://learnloop.rw" target="_blank" rel="noopener">LearnLoop Rwanda ↗</a></div>
+<div class="footer-col"><h4>Products</h4><a href="https://elise-neon.vercel.app/" target="_blank" rel="noopener">LearnLoop Rwanda <small>· Live</small></a><a href="https://elise-neon.vercel.app/tech/" target="_blank" rel="noopener">LearnLoop Tech <small>· In development ↗</small></a><a href="https://elise-neon.vercel.app/nova-edu-draft.html" target="_blank" rel="noopener">NOVA Edu Editor <small>· In development ↗</small></a></div>
+<div class="footer-col"><h4>Contact &amp; information</h4><a href="#contact">Company enquiries</a><a href="https://github.com/elisemfitumukiza3-star/NOVA-TECH" target="_blank" rel="noopener">GitHub · NOVA TECH ↗</a><a href="https://elise-neon.vercel.app/" target="_blank" rel="noopener">LearnLoop Rwanda ↗</a></div>
 </div><div class="footer-bottom"><span>© <span id="year">2027</span> <strong>NOVA TECH.</strong> All rights reserved.</span><span>Rwanda · Global technology and product development</span></div></footer>
 <script>
 const menu=document.querySelector('.menu');const nav=document.querySelector('.nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));document.getElementById('year').textContent=new Date().getFullYear();

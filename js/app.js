@@ -31,3 +31,13 @@ document.querySelectorAll('[data-account]').forEach(el=>el.addEventListener('cli
 modal?.addEventListener('click',e=>{if(e.target===modal)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.querySelector('#year')?.replaceChildren(String(new Date().getFullYear()));
+
+const accountParams=new URLSearchParams(window.location.search);
+if(accountParams.get('account')==='login'&&modal){
+  modal.hidden=false;
+  renderAccount('login');
+  accountBox.querySelector('input')?.focus();
+  accountParams.delete('account');
+  const cleanQuery=accountParams.toString();
+  history.replaceState({},'',window.location.pathname+(cleanQuery?'?'+cleanQuery:'')+window.location.hash);
+}

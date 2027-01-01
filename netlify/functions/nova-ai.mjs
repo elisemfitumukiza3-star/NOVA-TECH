@@ -39,7 +39,14 @@ export default async (request) => {
     const answer = data.choices?.[0]?.message?.content;
     if (typeof answer !== "string" || !answer.trim()) return fail("NOVA AI returned an empty response. Try again.", 502);
 
-    await db.sql`INSERT INTO nova_ai_messages (user_id, role, content) VALUES (${user.id}, 'user', ${prompt}), (${user.id}, 'assistant', ${answer})`;
+    let projectId = null;
+    if (body.project_id) {
+      const owned = await db.sql`SELECT id FROM nova_projects WHERE id = ${String(body.project_id)} AND user_id = ${user.id} LIMIT 1`;
+      if (!owned[0]) return fail("Project not found.", 404);
+      projectId = owned[0].id;
+      await db.sql`UPDATE nova_projects SET status = 'building', updated_at = NOW() WHERE id = ${projectId}`;
+    }
+    await db.sql`INSERT INTO nova_ai_messages (user_id, project_id, role, content) VALUES (${user.id}, ${projectId}, 'user', ${prompt}), (${user.id}, ${projectId}, 'assistant', ${answer})`;
     return json({ ok: true, answer, model });
   } catch (error) {
     console.error("NOVA AI request failed:", error);

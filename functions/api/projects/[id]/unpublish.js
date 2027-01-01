@@ -1,0 +1,2 @@
+import {currentUser,json} from "../../../_lib/auth.js";
+export async function onRequestPost({request,env,params}){const user=await currentUser(request,env);if(!user)return json({error:"Sign in required."},401);const r=await env.NOVA_DB.prepare("UPDATE projects SET status='generated',updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=?").bind(params.id,user.id).run();return r.meta.changes?json({ok:true}):json({error:"Project not found."},404);}

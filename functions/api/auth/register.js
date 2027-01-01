@@ -8,7 +8,7 @@ export async function onRequestPost({request,env}) {
     const email=String(data.email||"").trim().toLowerCase();
     const password=String(data.password||"");
     const name=String(data.name||"").trim().slice(0,80);
-    if (!/^\\S+@\\S+\\.\\S+$/.test(email)) return json({error:"Enter a valid email address."},400);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({error:"Enter a valid email address."},400);
     if (password.length<10) return json({error:"Use a password with at least 10 characters."},400);
     if (!name) return json({error:"Enter your name."},400);
     const salt=id()+id(), pass=await hashPassword(password,salt), userId=id();

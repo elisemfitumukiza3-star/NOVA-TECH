@@ -15,19 +15,19 @@ export default async (request) => {
     if (prompt.length < 5 || prompt.length > 8000) return fail("Describe your website in 5 to 8,000 characters.");
     const apiKey = process.env.OPENAI_API_KEY;
     const baseUrl = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "");
-    const model = process.env.NOVA_AI_MODEL || "gpt-6.3-astra";
+    const model = process.env.NOVA_AI_MODEL || "gpt-6.1-sol";
     if (!apiKey) return fail("NOVA AI is not connected yet. Enable Netlify AI Gateway or configure an OpenAI API key for this site.", 503);
 
-    const response = await fetch(`${baseUrl}/responses`, {
+    const response = await fetch(`${baseUrl}/chat/completions`, {
       method: "POST",
       headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
       signal: AbortSignal.timeout(90000),
       body: JSON.stringify({
         model,
-        instructions: SYSTEM_PROMPT,
-        input: prompt,
-        reasoning: { effort: "high" },
-        max_output_tokens: 4500
+        messages: [
+          { role: "system", content: SYSTEM_PROMPT },
+          { role: "user", content: prompt }
+        ]
       })
     });
     if (!response.ok) {
@@ -36,13 +36,8 @@ export default async (request) => {
       return fail("NOVA AI could not complete that request. Check the configured model and AI Gateway access, then try again.", 502);
     }
     const data = await response.json();
-    const answer = data.output_text || (data.output || [])
-      .flatMap(item => item.content || [])
-      .filter(part => part.type === "output_text" && typeof part.text === "string")
-      .map(part => part.text)
-      .join("\n")
-      .trim();
-    if (!answer) return fail("NOVA AI returned an empty response. Try again.", 502);
+    const answer = data.choices?.[0]?.message?.content;
+    if (typeof answer !== "string" || !answer.trim()) return fail("NOVA AI returned an empty response. Try again.", 502);
 
     await db.sql`INSERT INTO nova_ai_messages (user_id, role, content) VALUES (${user.id}, 'user', ${prompt}), (${user.id}, 'assistant', ${answer})`;
     return json({ ok: true, answer, model });

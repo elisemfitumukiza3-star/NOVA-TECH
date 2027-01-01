@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nova-tech-footer-badges.netlify.app/sitemap.xml

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission and the NOVA Standard</title>
+<meta name="description" content="What NOVA TECH is for, and eight checks any developer can use to make a website safer, faster and easier to use.">
+<link rel="canonical" href="https://nova-tech-footer-badges.netlify.app/standards/">
+<meta property="og:title" content="Mission and the NOVA Standard">
+<meta property="og:description" content="What NOVA TECH is for, and eight checks any developer can use to make a website safer, faster and easier to use.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nova-tech-footer-badges.netlify.app/standards/">
+<meta property="og:image" content="https://nova-tech-footer-badges.netlify.app/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc83d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/funnel-display-v1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="on-nova">
+<!--@header--><a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="NOVA TECH home"><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 18h22M12 18V7M12 18l-7.8-7.8M12 18l7.8-7.8"/></svg><svg class="wordmark" viewBox="-1 -1 100 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 10V0l8 10V0M17 0a5 5 0 1 0 .01 0ZM25 0l4.5 10L34 0M37 10l4.5-10L46 10M38.6 6.6h5.8M54 0h8M58 0v10M73 0h-7v10h7M66 5h6M85.5 1.5a5 5 0 1 0 0 7M90 0v10M98 0v10M90 5h8"/></svg></a>
+  <nav aria-label="Main">
+    <a href="/badge/">Badge</a>
+    <a href="/starter/">Starter</a>
+    <a href="/standards/" aria-current="page">Mission &amp; standards</a>
+    <a href="/transparency/">Transparency</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+</header><!--/@-->
+<main id="main">
+<div class="page-head">
+  <h1>Make the safe way the easy way</h1>
+  <p>Old plugins, forgotten logins and unchecked scripts are common ways into a small website. NOVA TECH gives developers free tools that leave those things out from the start.</p>
+</div>
+
+<section class="band split">
+  <h2>How we help developers</h2>
+  <dl class="files words">
+    <div><dt>Tools</dt><dd>A starter and a badge that are free, readable and free of dependencies. <a href="/starter/">Available now</a>.</dd></div>
+    <div><dt>Standards</dt><dd>A short list of checks anyone can run on their own site. A first draft is below.</dd></div>
+    <div><dt>Membership</dt><dd>A public register of sites that meet the standard. <a href="/contact/?topic=membership">Applications are open</a>.</dd></div>
+    <div><dt>Grants</dt><dd>Funding for people who maintain open-source projects. Planned, not yet open.</dd></div>
+  </dl>
+</section>
+
+<section class="band split" id="standard">
+  <div class="stack">
+    <h2>The NOVA Standard</h2>
+    <p>Version 0.1, a draft for comment. A site meets the standard when it passes all eight checks.</p>
+    <a class="button" href="/contact/?topic=standard">Suggest a change</a>
+  </div>
+  <ol class="checks">
+    <li><div><h3>HTTPS on every page</h3><p>Plain HTTP requests redirect to HTTPS, and the site sends a <code>Strict-Transport-Security</code> header.</p><p class="how">To check: type your address with <code>http://</code> and confirm it changes.</p></div></li>
+    <li><div><h3>No inline scripts allowed</h3><p>A Content Security Policy lists where scripts may come from and leaves out <code>unsafe-inline</code>, so injected code doesn't run.</p><p class="how">To check: look for <code>content-security-policy</code> in the response headers.</p></div></li>
+    <li><div><h3>No tracking before consent</h3><p>Nothing that identifies a visitor loads until they agree to it. Having no trackers at all also passes.</p><p class="how">To check: open the site in a private window and read the Network tab.</p></div></li>
+    <li><div><h3>Works by keyboard alone</h3><p>Every link, button and field can be reached and used with the keyboard, and the focused item is easy to see.</p><p class="how">To check: put the mouse away and press Tab through the page.</p></div></li>
+    <li><div><h3>Readable colour contrast</h3><p>Body text has a contrast ratio of at least 4.5 to 1, as WCAG 2.2 level AA requires. Large text needs 3 to 1.</p><p class="how">To check: inspect the text colour in your browser's developer tools.</p></div></li>
+    <li><div><h3>Content survives without JavaScript</h3><p>The main text and navigation are in the HTML. Interactive tools may need scripts, and they say so when scripts are off.</p><p class="how">To check: disable JavaScript and reload.</p></div></li>
+    <li><div><h3>First visit under 500 KB</h3><p>The home page transfers less than 500 KB on a first visit, including fonts and images.</p><p class="how">To check: reload with the cache disabled and read the total in the Network tab.</p></div></li>
+    <li><div><h3>A published security contact</h3><p>A <code>security.txt</code> file tells researchers how to report a problem. <a href="/.well-known/security.txt">Ours is here</a>.</p><p class="how">To check: open <code>/.well-known/security.txt</code> on your domain.</p></div></li>
+  </ol>
+</section>
+</main>
+<!--@footer--><footer class="end">
+  <div class="end-links">
+    <nav aria-label="Footer">
+      <a href="/badge/">Get the badge</a>
+      <a href="/starter/">Download the starter</a>
+      <a href="/standards/">Read the standard</a>
+      <a href="/contact/?topic=membership">Apply for membership</a>
+      <a href="/contact/?topic=security">Report a security issue</a>
+    </nav>
+    <p>The code here is open source under the MIT licence. This site sets no cookies and runs no analytics scripts.</p>
+  </div>
+  <svg class="wordmark" viewBox="-1 -1 100 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 10V0l8 10V0M17 0a5 5 0 1 0 .01 0ZM25 0l4.5 10L34 0M37 10l4.5-10L46 10M38.6 6.6h5.8M54 0h8M58 0v10M73 0h-7v10h7M66 5h6M85.5 1.5a5 5 0 1 0 0 7M90 0v10M98 0v10M90 5h8"/></svg>
+</footer><!--/@-->
+</body>
+</html>

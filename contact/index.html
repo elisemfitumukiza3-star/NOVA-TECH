@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact NOVA TECH</title>
+<meta name="description" content="Apply for membership, suggest a change to the standard, or report a security issue.">
+<link rel="canonical" href="https://nova-tech-footer-badges.netlify.app/contact/">
+<meta property="og:title" content="Contact NOVA TECH">
+<meta property="og:description" content="Apply for membership, suggest a change to the standard, or report a security issue.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nova-tech-footer-badges.netlify.app/contact/">
+<meta property="og:image" content="https://nova-tech-footer-badges.netlify.app/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc83d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/funnel-display-v1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script type="module" src="/js/contact.js"></script>
+</head>
+<body class="on-nova">
+<!--@header--><a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="NOVA TECH home"><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 18h22M12 18V7M12 18l-7.8-7.8M12 18l7.8-7.8"/></svg><svg class="wordmark" viewBox="-1 -1 100 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 10V0l8 10V0M17 0a5 5 0 1 0 .01 0ZM25 0l4.5 10L34 0M37 10l4.5-10L46 10M38.6 6.6h5.8M54 0h8M58 0v10M73 0h-7v10h7M66 5h6M85.5 1.5a5 5 0 1 0 0 7M90 0v10M98 0v10M90 5h8"/></svg></a>
+  <nav aria-label="Main">
+    <a href="/badge/">Badge</a>
+    <a href="/starter/">Starter</a>
+    <a href="/standards/">Mission &amp; standards</a>
+    <a href="/transparency/">Transparency</a>
+    <a href="/contact/" aria-current="page">Contact</a>
+  </nav>
+</header><!--/@-->
+<main id="main">
+<div class="page-head">
+  <h1>Write to the foundation</h1>
+  <p>Apply for membership, suggest a change to the standard, or tell us about a security problem.</p>
+</div>
+
+<section class="band split">
+  <div class="stack">
+    <h2>Before you send</h2>
+    <p><strong>Applying for membership?</strong> Run the <a href="/standards/#standard">eight checks</a> first and tell us about any that were hard to meet.</p>
+    <p><strong>Reporting a security issue?</strong> Say where it is and how to reproduce it. Please leave out other people's personal data.</p>
+  </div>
+  <form class="contact-form" name="contact" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="company-fax">
+    <input type="hidden" name="form-name" value="contact">
+    <p hidden><label>Leave this empty <input name="company-fax" tabindex="-1" autocomplete="off"></label></p>
+    <div class="field">
+      <label for="topic">Topic</label>
+      <select id="topic" name="topic">
+        <option value="general">General question</option>
+        <option value="membership">Membership application</option>
+        <option value="standard">Standard or governance comment</option>
+        <option value="security">Security issue</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint">
+      <small id="email-hint">Used only to reply to you.</small>
+    </div>
+    <div class="field">
+      <label for="website">Website address (optional)</label>
+      <input id="website" name="website" type="url" inputmode="url" placeholder="https://" aria-describedby="website-hint">
+      <small id="website-hint">Needed for membership applications.</small>
+    </div>
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required></textarea>
+    </div>
+    <button class="button" type="submit">Send message</button>
+  </form>
+</section>
+</main>
+<!--@footer--><footer class="end">
+  <div class="end-links">
+    <nav aria-label="Footer">
+      <a href="/badge/">Get the badge</a>
+      <a href="/starter/">Download the starter</a>
+      <a href="/standards/">Read the standard</a>
+      <a href="/contact/?topic=membership">Apply for membership</a>
+      <a href="/contact/?topic=security">Report a security issue</a>
+    </nav>
+    <p>The code here is open source under the MIT licence. This site sets no cookies and runs no analytics scripts.</p>
+  </div>
+  <svg class="wordmark" viewBox="-1 -1 100 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 10V0l8 10V0M17 0a5 5 0 1 0 .01 0ZM25 0l4.5 10L34 0M37 10l4.5-10L46 10M38.6 6.6h5.8M54 0h8M58 0v10M73 0h-7v10h7M66 5h6M85.5 1.5a5 5 0 1 0 0 7M90 0v10M98 0v10M90 5h8"/></svg>
+</footer><!--/@-->
+</body>
+</html>

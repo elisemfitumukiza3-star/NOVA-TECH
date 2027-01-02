@@ -245,8 +245,8 @@ $("send").onclick=generate;$("prompt").addEventListener("keydown",e=>{if(e.key==
   setBusy(true);message(mode==="forgot"?"Checking password recovery…":"Signing in securely…",false);
   const path=mode==="register"?"register":mode==="forgot"?"forgot-password":"login";
   const payload=mode==="register"?{name:nm,email:em,password:pw}:mode==="forgot"?{email:em}:{email:em,password:pw};
-  try{
-   const aborter=new AbortController();const timeout=setTimeout(()=>aborter.abort(),18000);const response=await fetch("/api/auth/"+path,{signal:aborter.signal,method:"POST",credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});
+  let timeout;try{
+   const aborter=new AbortController();timeout=setTimeout(()=>aborter.abort(),18000);const response=await fetch("/api/auth/"+path,{signal:aborter.signal,method:"POST",credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});
    const data=await response.json().catch(()=>({error:"Account service returned an unreadable response (HTTP "+response.status+")."}));
    clearTimeout(timeout);if(!response.ok)throw new Error((data.error||"Request failed.")+(data.code?" ["+data.code+"]":""));
    if(mode==="forgot"){message(data.message||"If this account exists, recovery instructions will be sent.",true);return;}

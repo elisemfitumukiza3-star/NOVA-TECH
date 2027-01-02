@@ -6,7 +6,7 @@ const SAFE_EXTENSIONS = new Set(["html","htm","css","js","mjs","json","svg","png
 
 function cleanReference(value) {
   const raw = String(value || "").trim().replaceAll("&amp;", "&");
-  if (!raw || raw.startsWith("#") || /^(?:https?:|data:|blob:|mailto:|tel:|javascript:|\\/\\/)/i.test(raw)) return null;
+  if (!raw || raw.startsWith("#") || /^(?:https?:|data:|blob:|mailto:|tel:|javascript:)/i.test(raw) || raw.startsWith("//")) return null;
   try { return decodeURIComponent(raw.split(/[?#]/, 1)[0]).replace(/^\.\//, "").replace(/^\/+/, ""); }
   catch { return raw.split(/[?#]/, 1)[0].replace(/^\.\//, "").replace(/^\/+/, ""); }
 }

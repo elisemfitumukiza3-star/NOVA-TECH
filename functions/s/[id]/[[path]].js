@@ -9,5 +9,11 @@ export async function onRequestGet({env,params}){
  let files={};try{files=JSON.parse(p.files||"{}")}catch{}
  const content=files[path];if(typeof content!=="string")return new Response("Page or asset not found.",{status:404,headers:{"X-Robots-Tag":"noindex"}});
  const ext=(path.split(".").pop()||"txt").toLowerCase();
- return new Response(content,{headers:{"Content-Type":MIME[ext]||"application/octet-stream","Cache-Control":"public, max-age=60, s-maxage=300","X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin","X-Robots-Tag":ext==="html"?"index,follow":"noindex"}});
+ if(ext==="html"||ext==="htm"){
+  try{
+   await env.NOVA_DB.prepare("CREATE TABLE IF NOT EXISTS site_analytics_daily (project_id TEXT NOT NULL, day TEXT NOT NULL, page_views INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(project_id,day))").run();
+   await env.NOVA_DB.prepare("INSERT INTO site_analytics_daily(project_id,day,page_views) VALUES(?,date('now'),1) ON CONFLICT(project_id,day) DO UPDATE SET page_views=page_views+1").bind(p.id).run();
+  }catch(error){console.error("NOVA page-view counter failed",String(error?.message||error).slice(0,120));}
+ }
+ return new Response(content,{headers:{"Content-Type":MIME[ext]||"application/octet-stream","Cache-Control":ext==="html"||ext==="htm"?"public, max-age=0, must-revalidate":"public, max-age=3600, s-maxage=86400","X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin","X-Robots-Tag":ext==="html"||ext==="htm"?"index,follow":"noindex"}});
 }

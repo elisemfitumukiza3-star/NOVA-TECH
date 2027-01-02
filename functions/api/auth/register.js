@@ -1,46 +1,42 @@
-import {body,json,cookie,issueSession,hashPassword,id} from "../../_lib/auth.js";
+import { body, json, cookie, issueSession, hashPassword, id } from "../../_lib/auth.js";
 
-export async function onRequestPost({request,env}) {
-  let stage = "configuration";
+export async function onRequestPost({ request, env }) {
   try {
-    if (!env.SESSION_SECRET) return json({error:"Account service is temporarily unavailable: secure session configuration is missing.",code:"SESSION_CONFIG_MISSING"},503);
-    if (!env.NOVA_DB) return json({error:"Account database is not connected.",code:"DATABASE_BINDING_MISSING"},503);
-
-    stage = "request";
+    if (!env.NOVA_DB || typeof env.NOVA_DB.prepare !== "function") {
+      return json({ error: "The account database is temporarily unavailable.", code: "DATABASE_BINDING_MISSING" }, 503);
+    }
     const data = await body(request);
-    if (!data) return json({error:"Invalid request.",code:"INVALID_JSON"},400);
+    if (!data) return json({ error: "Invalid registration request." }, 400);
 
-    const email = String(data.email||"").trim().toLowerCase();
-    const password = String(data.password||"");
-    const name = String(data.name||"").trim().slice(0,80);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({error:"Enter a valid email address."},400);
-    if (password.length < 10) return json({error:"Use a password with at least 10 characters."},400);
-    if (!name) return json({error:"Enter your name."},400);
+    const name = String(data.name || "").trim().replace(/\s+/g, " ").slice(0, 80);
+    const email = String(data.email || "").trim().toLowerCase();
+    const password = String(data.password || "");
+    if (!name) return json({ error: "Enter your name to create an account." }, 400);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "Enter a valid email address." }, 400);
+    if (password.length < 10) return json({ error: "Use a password with at least 10 characters." }, 400);
 
-    stage = "password_hash";
-    const salt = id()+id();
-    const pass = await hashPassword(password,salt);
-    const userId = id();
+    const existing = await env.NOVA_DB.prepare("SELECT id FROM users WHERE email=? LIMIT 1").bind(email).first();
+    if (existing) return json({ error: "An account with this email already exists. Sign in instead." }, 409);
 
-    stage = "database_insert";
+    const salt = id() + id();
+    const passwordHash = await hashPassword(password, salt);
+    const user = { id: id(), email, display_name: name };
+
     try {
-      await env.NOVA_DB.prepare("INSERT INTO users(id,email,display_name,password_hash,password_salt) VALUES(?,?,?,?,?)").bind(userId,email,name,pass,salt).run();
-    } catch (e) {
-      const message = String(e?.message||"");
-      if (/unique|constraint/i.test(message)) return json({error:"An account with this email already exists. Sign in instead."},409);
-      console.error("NOVA Build registration database error",message);
-      return json({error:"The account could not be saved. Please retry shortly.",code:"DATABASE_INSERT_FAILED"},503);
+      await env.NOVA_DB.prepare(
+        "INSERT INTO users(id,email,display_name,password_hash,password_salt) VALUES(?,?,?,?,?)"
+      ).bind(user.id, user.email, user.display_name, passwordHash, salt).run();
+    } catch (error) {
+      if (/unique|constraint/i.test(String(error?.message || error))) {
+        return json({ error: "An account with this email already exists. Sign in instead." }, 409);
+      }
+      throw error;
     }
 
-    stage = "session_signing";
-    const user = {id:userId,email,display_name:name};
-    const token = await issueSession(user,env.SESSION_SECRET);
-
-    stage = "response";
-    return json({user},{headers:{"Set-Cookie":cookie(token)}});
-  } catch (e) {
-    const detail = String(e?.message||e||"Unknown error").slice(0,240);
-    console.error("NOVA Build registration failure",JSON.stringify({stage,detail}));
-    return json({error:"Account creation failed at stage: "+stage+". Technical detail: "+detail,code:"REGISTRATION_"+stage.toUpperCase()},500);
+    const token = await issueSession(user, env);
+    return json({ user }, 201, { "Set-Cookie": cookie(token) });
+  } catch (error) {
+    console.error("NOVA Build registration failed", String(error?.message || error).slice(0, 220));
+    return json({ error: "NOVA Build could not complete registration. Please retry.", code: "REGISTER_SERVICE_ERROR" }, 503);
   }
 }

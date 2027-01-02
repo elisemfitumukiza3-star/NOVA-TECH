@@ -46,6 +46,35 @@ body{background:#0f0f0f}.app{grid-template-columns:48px 220px minmax(0,1fr)}
 .auth-forgot-row{display:flex;justify-content:flex-end;margin:5px 0 12px}.auth-forgot-row button{border:0;background:none;color:#3ecf8e;font-size:10px;padding:4px 0}
 .auth-content-v2 .auth-submit{height:46px;border-radius:5px;background:#3ecf8e;color:#06150e;font-size:11px;letter-spacing:.04em}.auth-content-v2 .auth-submit:hover{background:#62dda8}.auth-content-v2 .auth-switch{margin-top:20px;color:#8f989f}.auth-content-v2 .auth-switch button{color:#3ecf8e}.auth-content-v2 .auth-error{min-height:18px;font-size:11px}.auth-content-v2 .footnote{color:#737d85;line-height:1.8}
 @media(max-width:760px){.auth-card-v2{width:calc(100vw - 20px);min-height:0;max-height:calc(100dvh - 20px);grid-template-columns:1fr}.auth-visual-v2{min-height:230px;padding:20px 22px;border-right:0;border-bottom:1px solid #303943}.auth-blueprint{min-height:130px;margin:8px 0}.blueprint-window{height:112px;width:65%}.blueprint-content{padding:8px}.blueprint-main div{height:30px;margin-top:8px}.auth-visual-copy h2{font-size:22px;margin:7px 0}.auth-visual-copy p{font-size:10px}.auth-visual-bottom{display:none}.auth-content-v2{padding:22px}.auth-content-v2 .auth-home{margin-bottom:18px}.auth-kicker{margin-top:20px}}
+
+/* Auth layout: exactly one active form, three persistent mode tabs */
+.auth-content-v2 [hidden],.auth-content-v2 .field[hidden],.auth-content-v2 [hidden] *{display:none!important}
+.auth-card-v2{position:relative;background:#f7f8fa;color:#111827;border:1px solid #c9d2dc;box-shadow:0 35px 110px #02081799}
+.auth-visual-v2{background:linear-gradient(145deg,#081b36,#102b50 58%,#07152a);border-right:1px solid #c49a4b}
+.auth-brand-mark{background:linear-gradient(135deg,#f2d28b,#b88736);color:#0b1b31}
+.auth-visual-copy small{color:#e7c47d}.auth-visual-copy h2{color:#fff}.auth-visual-copy p{color:#c2ccda}
+.auth-visual-bottom{border-color:#34506d;color:#e0c17d}
+.auth-content-v2{position:relative;background:#f7f8fa;color:#111827;align-self:stretch;max-width:none}
+.auth-content-v2 .brand{border-color:#d9dfe7}.auth-content-v2 .brand b{color:#10213b}.auth-content-v2 .brand small{color:#9b752f}
+.auth-content-v2 .auth-home a{color:#16365d;border-color:#c7d1dd}
+.auth-kicker{color:#9b752f}
+.auth-content-v2 h2{color:#10213b}.auth-content-v2>p{color:#64748b}
+.auth-content-v2 .field span{color:#26364b}.auth-content-v2 .field input{background:#fff;color:#101827;border-color:#cbd5e1}.auth-content-v2 .field input:focus{border-color:#b88a3e;box-shadow:0 0 0 3px #c69b4c22}
+.auth-content-v2 .auth-submit{background:#102b50;color:#f3d28c;border:1px solid #b88a3e}.auth-content-v2 .auth-submit:hover{background:#173d6c}
+.auth-content-v2 .auth-switch{color:#64748b}.auth-content-v2 .auth-switch button,.auth-forgot-row button{color:#8b6527}
+.auth-content-v2 .footnote{color:#7b8795}
+.auth-mode-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 26px;padding:5px;background:#e8edf3;border:1px solid #d5dce5;border-radius:7px}
+.auth-mode-tab{min-height:39px;padding:7px 5px;border:1px solid transparent;border-radius:4px;background:transparent;color:#536174;font-size:9px;font-weight:800;letter-spacing:.035em}
+.auth-mode-tab.active{background:#102b50;color:#f2d18a;border-color:#b88a3e;box-shadow:0 3px 9px #102b5020}
+.auth-content-v2 .auth-error{color:#a33b36}
+.auth-cloud{position:absolute;z-index:5;inset:0;pointer-events:none;overflow:hidden;opacity:0}
+.auth-cloud.run{opacity:1}
+.auth-cloud span{position:absolute;top:-25%;left:-130%;width:145%;height:150%;border-radius:48%;background:linear-gradient(110deg,#07172d 0%,#12345c 43%,#c49a4b 72%,#f3d99d 100%);filter:blur(2px);transform:rotate(-12deg)}
+.auth-cloud.run span{animation:authCloudSweep .72s cubic-bezier(.72,0,.22,1) forwards}
+.auth-cloud.run span:nth-child(2){animation-delay:.07s;opacity:.75}
+.auth-cloud.run span:nth-child(3){animation-delay:.14s;opacity:.5}
+@keyframes authCloudSweep{0%{left:-140%}48%{left:-5%}100%{left:150%}}
+@media(max-width:760px){.auth-mode-tabs{gap:3px;margin-bottom:20px}.auth-mode-tab{font-size:8px;min-height:36px}.auth-content-v2{padding:22px}.auth-card-v2{background:#f7f8fa}}
 </style></head>
 <body class="auth-gated">
 <div class="app"><nav class="rail" aria-label="Main navigation"><div class="rail-brand" title="NOVA Build">N</div><button data-window="projects" title="projects"><i data-lucide="folder-kanban"></i></button><button data-window="studio" title="studio"><i data-lucide="panels-top-left"></i></button><button data-window="deployments" title="deployments"><i data-lucide="rocket"></i></button><button data-window="database" title="database"><i data-lucide="database"></i></button><button data-window="domains" title="domains"><i data-lucide="globe"></i></button><button data-window="logs" title="logs"><i data-lucide="scroll-text"></i></button><button data-window="storage" title="storage"><i data-lucide="hard-drive"></i></button><button data-window="functions" title="functions"><i data-lucide="workflow"></i></button><button data-window="integrations" title="integrations"><i data-lucide="blocks"></i></button><button data-window="analytics" title="analytics"><i data-lucide="chart-no-axes-combined"></i></button><button data-window="team" title="team"><i data-lucide="users"></i></button><button data-window="settings" title="settings"><i data-lucide="settings-2"></i></button><button data-window="help" title="help"><i data-lucide="circle-help"></i></button><button data-window="env" title="Environment"><i data-lucide="key-round"></i></button><button data-window="cli" title="CLI"><i data-lucide="terminal"></i></button><button data-window="security" title="Security"><i data-lucide="shield-check"></i></button><button data-window="api" title="API"><i data-lucide="braces"></i></button><button data-window="templates" title="Templates"><i data-lucide="layout-template"></i></button><button data-window="activity" title="Activity"><i data-lucide="activity"></i></button><button data-window="billing" title="Usage and billing"><i data-lucide="credit-card"></i></button><button data-window="docs" title="Documentation"><i data-lucide="book-open"></i></button><div class="rail-spacer"></div></nav>
@@ -65,6 +94,12 @@ body{background:#0f0f0f}.app{grid-template-columns:48px 220px minmax(0,1fr)}
   <section class="auth-content auth-content-v2">
     <div class="auth-home"><a href="/">← NOVA TECH HOME</a></div>
     <div class="brand"><div class="mark">N</div><div><b>NOVA BUILD</b><small>PRIVATE WEBSITE STUDIO</small></div></div>
+    <div class="auth-mode-tabs" role="tablist" aria-label="Account access">
+      <button type="button" class="auth-mode-tab active" id="tabLogin" role="tab" aria-selected="true">SIGN IN</button>
+      <button type="button" class="auth-mode-tab" id="tabRegister" role="tab" aria-selected="false">CREATE ACCOUNT</button>
+      <button type="button" class="auth-mode-tab" id="tabForgot" role="tab" aria-selected="false">FORGOT PASSWORD</button>
+    </div>
+    <div class="auth-cloud" id="authCloud" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="auth-kicker">SECURE WORKSPACE ACCESS</div>
     <h2 id="authTitle">Welcome back</h2>
     <p id="authSubtitle">Sign in to continue building your websites.</p>
@@ -75,7 +110,7 @@ body{background:#0f0f0f}.app{grid-template-columns:48px 220px minmax(0,1fr)}
     <div class="auth-forgot-row" id="forgotRow"><button type="button" id="forgotPassword">Forgot password?</button></div>
     <button type="submit" class="auth-submit" id="authSubmit">SIGN IN</button>
     <div class="auth-error" id="authError" role="status" aria-live="polite"></div>
-    <div class="auth-switch"><span id="switchText">New to NOVA Build?</span> <button type="button" id="switchAuth">Create an account</button></div>
+    <div class="auth-switch" id="authSwitchBottom"><span id="switchText">New to NOVA Build?</span> <button type="button" id="switchAuth">Create an account</button></div>
     <div class="footnote">Your websites and projects remain private to your account.<br>Powered by NOVA TECH · Rwanda.</div>
   </section>
 </form>
@@ -155,58 +190,55 @@ $("send").onclick=generate;$("prompt").addEventListener("keydown",e=>{if(e.key==
 (async()=>{try{const d=await api("auth/me");if(d&&d.user){user=d.user;document.body.classList.add("workspace-ready");authClose();renderProfile();await loadProjects();}else{user=null;/* The login form is already visible. Do not reset its mode or fields while the visitor is typing. */}}catch{user=null;/* Keep the existing form untouched when the session check is unavailable. */}})();
 </script>
 <script>
-/* Authentication controller is deliberately isolated from the workspace script.
-   Capture-phase handlers keep the old workflow from intercepting auth actions. */
 (function(){
- const layer=document.getElementById("authLayer"),form=document.getElementById("authForm");
- if(!layer||!form)return;
- const el=id=>document.getElementById(id);
- const email=form.elements.email,password=form.elements.password,name=form.elements.name;
- let mode=new URLSearchParams(location.search).has("reset")?"reset":"login",busy=false;
- function message(t,isError=true){el("authError").textContent=t;el("authError").style.color=isError?"#efaaaa":"#3ecf8e";}
- function render(next){
-  mode=next;const register=mode==="register",forgot=mode==="forgot",reset=mode==="reset";
-  el("authTitle").textContent=register?"Create your NOVA account":forgot?"Reset your password":reset?"Choose a new password":"Welcome back";
-  el("authSubtitle").textContent=register?"Create a private workspace for your websites.":forgot?"Enter your account email and we will send a secure reset link.":reset?"Set a new password for your NOVA Build account.":"Sign in to continue building your websites.";
+ const form=document.getElementById("authForm");if(!form)return;
+ const el=id=>document.getElementById(id),email=form.elements.email,password=form.elements.password,name=form.elements.name;
+ let mode="login",busy=false,cloudTimer=0;
+ function message(t,ok=false){el("authError").textContent=t;el("authError").style.color=ok?"#28724b":"#a33b36";}
+ function render(next,animate=true){
+  if(busy)return;mode=next;
+  ["tabLogin","tabRegister","tabForgot"].forEach((id,i)=>{const active=["login","register","forgot"][i]===mode;el(id).classList.toggle("active",active);el(id).setAttribute("aria-selected",String(active));});
+  const register=mode==="register",forgot=mode==="forgot";
+  el("authTitle").textContent=register?"Create your NOVA account":forgot?"Recover your account":"Welcome back";
+  el("authSubtitle").textContent=register?"Create your private website workspace.":forgot?"Enter your account email to request password recovery.":"Sign in to open your NOVA Build workspace.";
   el("nameField").hidden=!register;name.required=register;
-  el("passwordField").hidden=forgot;password.required=!forgot;password.minLength=register||reset?10:0;
-  el("confirmField").hidden=!reset;form.elements.confirm.required=reset;
-  el("forgotRow").hidden=register||forgot||reset;
-  el("authSubmit").textContent=register?"CREATE ACCOUNT":forgot?"SEND RESET LINK":reset?"UPDATE PASSWORD":"SIGN IN";
-  el("switchText").textContent=register?"Already have an account?":forgot||reset?"Remembered your password?":"New to NOVA Build?";
-  el("switchAuth").textContent=register||forgot||reset?"Sign in":"Create an account";
-  el("switchAuth").hidden=forgot||reset?false:false;
-  el("switchAuth").dataset.target=register||forgot||reset?"login":"register";
-  el("switchText").hidden=forgot||reset;
+  el("passwordField").hidden=forgot;password.required=!forgot;password.minLength=register?10:0;
+  el("confirmField").hidden=true;form.elements.confirm.required=false;
+  el("forgotRow").hidden=mode!=="login";
+  el("authSubmit").textContent=register?"CREATE ACCOUNT":forgot?"SEND EMAIL":"SIGN IN";
+  el("authSwitchBottom").hidden=true;
+  el("switchText").textContent="";el("switchAuth").textContent="";
+  password.value="";if(register)name.value="";
   message("");
+  if(animate){const cloud=el("authCloud");cloud.classList.remove("run");void cloud.offsetWidth;cloud.classList.add("run");clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloud.classList.remove("run"),950);}
  }
- function busyState(v){busy=v;el("authSubmit").disabled=v;el("authSubmit").textContent=v?"PLEASE WAIT…":mode==="register"?"CREATE ACCOUNT":mode==="forgot"?"SEND RESET LINK":mode==="reset"?"UPDATE PASSWORD":"SIGN IN";}
- el("switchAuth").addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();if(!busy)render(el("switchAuth").dataset.target||"register");},true);
- el("forgotPassword").addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();if(!busy)render("forgot");},true);
- el("togglePassword").addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();password.type=password.type==="password"?"text":"password";el("togglePassword").textContent=password.type==="password"?"SHOW":"HIDE";},true);
+ function setBusy(v){busy=v;el("authSubmit").disabled=v;el("authSubmit").textContent=v?"PLEASE WAIT…":mode==="register"?"CREATE ACCOUNT":mode==="forgot"?"SEND EMAIL":"SIGN IN";}
+ ["tabLogin","tabRegister","tabForgot"].forEach((id,i)=>el(id).addEventListener("click",e=>{e.preventDefault();render(["login","register","forgot"][i]);},true));
+ el("togglePassword").addEventListener("click",e=>{e.preventDefault();password.type=password.type==="password"?"text":"password";el("togglePassword").textContent=password.type==="password"?"SHOW":"HIDE";},true);
  form.addEventListener("submit",async e=>{
   e.preventDefault();e.stopImmediatePropagation();if(busy)return;
   const em=String(email.value||"").trim().toLowerCase(),pw=String(password.value||""),nm=String(name.value||"").trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){message("Enter a valid email address.");email.focus();return;}
   if(mode==="register"&&!nm){message("Enter your full name.");name.focus();return;}
-  if((mode==="register"||mode==="reset")&&pw.length<10){message("Use at least 10 characters for your password.");password.focus();return;}
+  if(mode==="register"&&pw.length<10){message("Use at least 10 characters for your password.");password.focus();return;}
   if(mode==="login"&&!pw){message("Enter your password.");password.focus();return;}
-  if(mode==="reset"&&pw!==form.elements.confirm.value){message("The passwords do not match.");form.elements.confirm.focus();return;}
-  busyState(true);message(mode==="forgot"?"Requesting a secure reset link…":mode==="reset"?"Updating your password…":"Connecting securely to NOVA Build…",false);
-  const path=mode==="register"?"register":mode==="forgot"?"forgot-password":mode==="reset"?"reset-password":"login";
-  const payload=mode==="register"?{name:nm,email:em,password:pw}:mode==="forgot"?{email:em}:mode==="reset"?{token:new URLSearchParams(location.search).get("reset"),password:pw}:{email:em,password:pw};
+  setBusy(true);message(mode==="forgot"?"Checking password recovery…":"Connecting securely to NOVA Build…",true);
+  const path=mode==="register"?"register":mode==="forgot"?"forgot-password":"login";
+  const payload=mode==="register"?{name:nm,email:em,password:pw}:mode==="forgot"?{email:em}:{email:em,password:pw};
   try{
    const response=await fetch("/api/auth/"+path,{method:"POST",credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});
-   const data=await response.json().catch(()=>({error:"The account service returned an unreadable response (HTTP "+response.status+")."}));
-   if(!response.ok)throw new Error(data.error||"The request could not be completed.");
-   if(mode==="forgot"){message(data.message||"If the account exists, a reset link will be sent to that email address.",false);form.reset();return;}
-   if(mode==="reset"){message("Password updated. Returning to sign in…",false);history.replaceState(null,"",location.pathname);render("login");return;}
-   if(!data.user||!data.user.id)throw new Error("The account service did not confirm your account session. Please retry.");
-   location.reload();
-  }catch(err){message(err.message||"The request failed. Your details are still here.");}
-  finally{busyState(false);}
+   const data=await response.json().catch(()=>({error:"Account service returned an unreadable response (HTTP "+response.status+")."}));
+   if(!response.ok)throw new Error((data.error||"Request failed.")+(data.code?" ["+data.code+"]":""));
+   if(mode==="forgot"){message(data.message||"If this account exists, recovery instructions will be sent.",true);return;}
+   if(!data.user||!data.user.id)throw new Error("The server did not confirm a signed-in account.");
+   const check=await fetch("/api/auth/me",{credentials:"same-origin",cache:"no-store",headers:{"Accept":"application/json"}});
+   const session=await check.json().catch(()=>({}));
+   if(!check.ok||!session.user)throw new Error("Credentials accepted, but workspace session was not established. Please retry; code SESSION_NOT_ESTABLISHED.");
+   location.href="/build/?workspace=1";
+  }catch(err){message(err.message||"Unable to sign in. Please retry.");}
+  finally{setBusy(false);}
  },true);
- render(mode);
+ render("login",false);
 })();
 </script>
 </body></html>

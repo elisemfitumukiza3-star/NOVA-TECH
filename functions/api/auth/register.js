@@ -10,11 +10,11 @@ export async function onRequestPost({ request, env }) {
     const data = await body(request);
     if (!data) return json({ error: "Invalid registration request.", code: "REGISTER_INVALID_REQUEST" }, 400);
 
-    const name = String(data.name || "").trim().replace(/\\s+/g, " ").slice(0, 80);
+    const name = String(data.name || "").trim().replace(/\s+/g, " ").slice(0, 80);
     const email = String(data.email || "").trim().toLowerCase();
     const password = String(data.password || "");
     if (!name) return json({ error: "Enter your name to create an account.", code: "REGISTER_NAME_REQUIRED" }, 400);
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return json({ error: "Enter a valid email address.", code: "REGISTER_EMAIL_INVALID" }, 400);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "Enter a valid email address.", code: "REGISTER_EMAIL_INVALID" }, 400);
     if (password.length < 10) return json({ error: "Use a password with at least 10 characters.", code: "REGISTER_PASSWORD_TOO_SHORT" }, 400);
 
     stage = "account_lookup";

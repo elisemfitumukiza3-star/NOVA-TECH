@@ -83,7 +83,6 @@ export async function revokeSession(request, env) {
     const pair = cookieHeader.split(";").map(part => part.trim()).find(part => part.startsWith("nova_session="));
     const token = pair ? pair.slice("nova_session=".length) : "";
     if (!token || token.length > 200) return;
-    await ensureSessions(env.NOVA_DB);
     await env.NOVA_DB.prepare("DELETE FROM nova_sessions WHERE token_hash=?").bind(await digest(token)).run();
   } catch (error) {
     console.error("NOVA Build logout failed", String(error?.message || error).slice(0, 180));

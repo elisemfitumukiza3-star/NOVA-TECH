@@ -42,15 +42,6 @@ export async function hashPassword(password, salt) {
   return b64(bits);
 }
 
-async function ensureSessions(db) {
-  await db.prepare(`CREATE TABLE IF NOT EXISTS nova_sessions (
-    token_hash TEXT PRIMARY KEY,
-    user_id TEXT NOT NULL,
-    expires_at TEXT NOT NULL,
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-  )`).run();
-}
-
 async function digest(token) {
   return b64(await crypto.subtle.digest("SHA-256", encoder.encode(token)));
 }
@@ -61,7 +52,6 @@ export function cookie(token, maxAge = 604800) {
 
 export async function issueSession(user, env) {
   if (!env?.NOVA_DB) throw new Error("NOVA_DB binding is unavailable");
-  await ensureSessions(env.NOVA_DB);
   const token = crypto.randomUUID() + "." + crypto.randomUUID();
   const expiresAt = new Date(Date.now() + 7 * 86400000).toISOString();
   await env.NOVA_DB.prepare(
@@ -77,7 +67,6 @@ export async function currentUser(request, env) {
     const pair = cookieHeader.split(";").map(part => part.trim()).find(part => part.startsWith("nova_session="));
     const token = pair ? pair.slice("nova_session=".length) : "";
     if (!token || token.length > 200) return null;
-    await ensureSessions(env.NOVA_DB);
     return await env.NOVA_DB.prepare(
       "SELECT u.id,u.email,u.display_name,u.created_at FROM nova_sessions s INNER JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>strftime('%Y-%m-%dT%H:%M:%fZ','now') LIMIT 1"
     ).bind(await digest(token)).first();
